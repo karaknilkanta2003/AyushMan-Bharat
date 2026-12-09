@@ -1,0 +1,22 @@
+# Streamlit renders its own widgets with its own theme, independent of the CSS
+# in src/styles_*.css. Without this file it picks a default -- and when that
+# default was light while our stylesheet painted a near-black background,
+# Streamlit's own text colour (#31333F) landed on #0f1419 and was invisible.
+#
+# Declaring the theme here makes Streamlit's widget colours agree with the
+# stylesheet instead of fighting it. Keep these values in step with the dark
+# tokens at the top of src/styles_base.css.
+[theme]
+base = "dark"
+primaryColor = "#f2a65a"              # saffron, the scheme's own colour family
+backgroundColor = "#0f1419"           # --bg-base
+secondaryBackgroundColor = "#171f28"  # --bg-raised
+textColor = "#eef2f6"                 # --txt-primary, 16.5:1 on the background
+font = "sans serif"
+
+[server]
+# The corpus PDFs are large and are never uploaded through the UI.
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false

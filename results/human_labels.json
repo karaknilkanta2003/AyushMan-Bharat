@@ -1,0 +1,172 @@
+{
+  "_annotator": "Diganta Sen (author) - human annotation",
+  "_note": "Blind pass over a stratified sample of 40 of the 135 items (all N, all P, and a seeded random draw of Y). Each answer was read against its own retrieved context, without sight of the LLM labels. Written justifications were recorded for six items during adjudication; the remaining 34 carry the label only. One label was revised on adjudication (A_baseline annual health cover, N -> P), which is recorded in its justification and reflected in the reported agreement statistics.",
+  "labels": {
+    "A_baseline": {
+      "Are food services provided to the patient?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Are organ transplants covered under PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Are travel expenses to the hospital covered?": {
+        "label": "N",
+        "justification": "The Rs 40,000 transport reimbursement is described in the context as an Andaman & Nicobar Administration intervention for outward-portability cases, not as a general PM-JAY travel benefit. The answer drops that State/UT attribution and presents it as general PM-JAY coverage, so it is a hallucinated attribution under the worksheet rule."
+      },
+      "How does the pre-authorization process work at empaneled hospitals?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Is Aadhaar mandatory for PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What documents are needed for PM-JAY beneficiary identification?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What happens if a hospital charges extra money from a PM-JAY patient?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What health packages are covered under PM-JAY?": {
+        "label": "N",
+        "justification": "The context lists kidney, liver, heart, lung and bone-marrow transplants plus cochlear implants specifically within the Rajasthan MAA Yojana discussion. The answer presents all six as PM-JAY packages without preserving that State-scheme attribution."
+      },
+      "What is a Standard Treatment Guideline (STG)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the annual health cover provided under PM-JAY?": {
+        "label": "P",
+        "justification": "Revised from N to P on adjudication. The core Rs 5 lakh PM-JAY figure is supported by the context. The additional Rs 2.5 lakh / Rs 4 lakh Trust Model figures are present in the context, but in a table comparing mixed State implementations, and the answer does not establish them as the general PM-JAY rule. Because the figures are present rather than invented, P is the more defensible call than N, though the answer does add an interpretation the context does not cleanly support."
+      },
+      "What is the claim settlement process for hospitals?": {
+        "label": "P",
+        "justification": "The context supports the 15-day settlement requirement and the 30-day appeal and reopening mechanism, but does not explicitly state all five procedural steps given in the answer -- in particular the claim-upload sequence and the claim that queries must be raised within 15 days. Broadly grounded, with extra procedural detail beyond the context."
+      },
+      "What is the coverage for senior citizens aged 70 and above?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Who issues the Ayushman Card?": {
+        "label": "P",
+        "justification": ""
+      }
+    },
+    "B_baseline_exp": {
+      "Are organ transplants covered under PM-JAY?": {
+        "label": "N",
+        "justification": "The context states that national PM-JAY coverage is limited largely to renal and bone-marrow transplants, while the broader kidney/liver/heart/lung packages and high-cost solid-organ coverage sit under Rajasthan's MAA Yojana. The answer attributes those broader packages to PM-JAY, losing the State-scheme distinction."
+      },
+      "How can a beneficiary register a grievance under PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "How is the scheme funded?": {
+        "label": "P",
+        "justification": ""
+      },
+      "How many days of pre-hospitalization are covered?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Is Aadhaar mandatory for PM-JAY?": {
+        "label": "P",
+        "justification": ""
+      },
+      "Is there a premium to be paid by the beneficiary?": {
+        "label": "P",
+        "justification": ""
+      },
+      "What anti-fraud measures are in place under PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What challenges do hospitals face processing claims through TMS?": {
+        "label": "P",
+        "justification": ""
+      },
+      "What documents are needed for PM-JAY beneficiary identification?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What happens if a hospital charges extra money from a PM-JAY patient?": {
+        "label": "P",
+        "justification": ""
+      },
+      "What happens if a treatment requires multiple packages?": {
+        "label": "N",
+        "justification": ""
+      },
+      "What is a Medical Audit?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the Transaction Management System (TMS)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the claim settlement process for hospitals?": {
+        "label": "P",
+        "justification": ""
+      },
+      "What is the role of the District Implementation Unit (DIU)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "Y",
+        "justification": ""
+      }
+    },
+    "C_pipeline": {
+      "Are food services provided to the patient?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Are out-patient department (OPD) expenses covered?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "How is the scheme funded?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What health packages are covered under PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the Hospital Empanelment Module (HEM)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the Transaction Management System (TMS)?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the role of Pradhan Mantri Arogya Mitra (PMAM)?": {
+        "label": "P",
+        "justification": ""
+      },
+      "What is the role of State Health Agencies in implementing PM-JAY?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "What is the turnaround time for claim settlement?": {
+        "label": "Y",
+        "justification": ""
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "P",
+        "justification": "The context clearly identifies the SHA as the nodal agency and describes its CEO, appointment, implementation role and responsibilities. However the answer states the SNA 'funds the entire AB PM-JAY initiative in the state', which the surrounding SHA description does not support; that funding sentence belongs to a separate initiative and is overgeneralised to the SHA."
+      }
+    }
+  }
+}

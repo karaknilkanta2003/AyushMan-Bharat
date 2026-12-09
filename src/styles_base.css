@@ -1,0 +1,479 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   Ayushman Bharat AI — base stylesheet (dark by default)
+
+   Everything is expressed as tokens on :root so that styles_light.css can
+   re-theme the whole app by redefining values only, never rules.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────────── */
+:root {
+    /* Surfaces: a deliberate three-step ladder, base < raised < card, so depth
+       reads from lightness rather than from heavy shadows. */
+    --bg-base:         #0f1419;
+    --bg-raised:       #171f28;
+    --bg-card:         linear-gradient(160deg, #1c2530 0%, #161e27 100%);
+    --bg-input:        #171f28;
+    --bg-sidebar:      linear-gradient(180deg, #131a22 0%, #0f1419 100%);
+    --bg-chip:         rgba(242,166,90,0.11);
+    --bg-source:       rgba(255,255,255,0.028);
+    --bg-user:         rgba(78,205,196,0.07);
+
+    --txt-primary:     #eef2f6;
+    --txt-secondary:   #aebccb;
+    --txt-muted:       #8296a8;
+    --txt-placeholder: #7d8fa1;
+
+    --accent:          #f2a65a;
+    --accent-soft:     #f7bf85;
+    --purple:          #4ecdc4;
+    --teal:            #6ee7a8;
+
+    --border-accent:   rgba(242,166,90,0.22);
+    --border-accent-h: rgba(242,166,90,0.55);
+    --border-card:     rgba(174,188,203,0.13);
+    --border-subtle:   rgba(255,255,255,0.06);
+
+    --shadow-card:     0 1px 2px rgba(0,0,0,0.35), 0 10px 30px -14px rgba(0,0,0,0.6);
+    --shadow-lift:     0 2px 4px rgba(0,0,0,0.35), 0 18px 44px -18px rgba(0,0,0,0.7);
+    --shadow-input:    0 -1px 0 var(--border-subtle), 0 14px 44px -18px rgba(0,0,0,0.85);
+
+    --alert-bg:        rgba(242,166,90,0.10);
+    --alert-border:    rgba(242,166,90,0.32);
+    --alert-txt:       #f7bf85;
+
+    --scrollbar:       rgba(174,188,203,0.26);
+    --scrollbar-h:     rgba(242,166,90,0.55);
+    --code-bg:         rgba(0,0,0,0.34);
+    --code-txt:        #6ee7a8;
+
+    --top-shimmer:     linear-gradient(90deg, transparent, rgba(242,166,90,0.6), rgba(78,205,196,0.45), transparent);
+    --title-grad:      linear-gradient(135deg, #eef2f6 0%, #f2a65a 52%, #4ecdc4 100%);
+    --expander-bg:     rgba(255,255,255,0.024);
+    --expander-cnt:    rgba(15,20,25,0.62);
+
+    /* Rhythm. One scale, used everywhere, so spacing stays consistent. */
+    --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;
+    --sp-4: 1rem;     --sp-5: 1.5rem;   --sp-6: 2rem;    --sp-7: 3rem;
+    --r-sm: 8px;      --r-md: 12px;     --r-lg: 16px;    --r-pill: 100px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Interaction tints and the two avatar gradients: tokenised so the
+       palette lives entirely in this block. */
+    --tint-weak:    rgba(242,166,90,0.10);
+    --tint-mid:     rgba(242,166,90,0.18);
+    --tint-glow:    rgba(242,166,90,0.55);
+    --wash-a:       rgba(242,166,90,0.10);
+    --wash-b:       rgba(78,205,196,0.07);
+    --avatar-user:  linear-gradient(135deg, #f2a65a, #e07a5f);
+    --avatar-bot:   linear-gradient(135deg, #4ecdc4, #2a9d8f);
+}
+
+/* ── 2. Reset & base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg-base);
+    color: var(--txt-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+.stApp {
+    background: var(--bg-base) !important;
+    color: var(--txt-primary) !important;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+/* A single soft light source behind the page, so the flat background has some
+   depth without any element needing a heavy shadow. */
+.stApp::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+        radial-gradient(900px 480px at 50% -12%, var(--wash-a), transparent 70%),
+        radial-gradient(700px 420px at 88% 8%, var(--wash-b), transparent 68%);
+}
+.block-container { position: relative; z-index: 1; }
+
+/* ── 3. Hide Streamlit chrome ──────────────────────────────────────────── */
+#MainMenu, footer { display: none !important; }
+[data-testid="stHeader"] { background: transparent !important; border: none !important; }
+[data-testid="stDecoration"] { display: none !important; }
+.block-container {
+    max-width: 940px !important;      /* narrower: a comfortable reading measure */
+    margin: 0 auto !important;
+    padding: var(--sp-6) var(--sp-5) 8rem !important;
+}
+
+/* ── 4. Sidebar ────────────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+}
+[data-testid="stSidebar"] .stMarkdown h3 {
+    color: var(--accent) !important; font-size: 0.68rem !important;
+    letter-spacing: 0.14em !important; text-transform: uppercase !important;
+    font-weight: 700 !important; margin-bottom: var(--sp-3) !important;
+}
+[data-testid="stSidebar"] label {
+    color: var(--txt-secondary) !important; font-size: 0.76rem !important;
+    font-weight: 500 !important; letter-spacing: 0.01em !important;
+}
+[data-testid="stSidebar"] .stSelectbox > div > div,
+[data-testid="stSidebar"] .stTextInput > div > div > input {
+    background: rgba(255,255,255,0.035) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--r-sm) !important;
+    color: var(--txt-primary) !important;
+    font-size: 0.84rem !important;
+    transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease) !important;
+}
+[data-testid="stSidebar"] .stSelectbox > div > div:hover,
+[data-testid="stSidebar"] .stTextInput > div > div > input:focus {
+    border-color: var(--border-accent-h) !important;
+    box-shadow: 0 0 0 3px var(--tint-weak) !important;
+}
+[data-testid="stSidebar"] hr { border-color: var(--border-subtle) !important; margin: var(--sp-3) 0 !important; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: var(--teal) !important; font-size: 0.72rem !important;
+}
+.sidebar-badge {
+    background: var(--bg-chip);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--r-md);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: 0.76rem; color: var(--txt-secondary); line-height: 1.75;
+}
+.sidebar-badge b { color: var(--accent); font-weight: 600; }
+
+/* ── 5. Header ─────────────────────────────────────────────────────────── */
+.chat-header { text-align: center; padding: var(--sp-7) var(--sp-4) var(--sp-5); }
+.chat-header .badge {
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+    background: var(--bg-chip);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--r-pill);
+    padding: 5px 15px; font-size: 0.68rem;
+    color: var(--accent-soft); letter-spacing: 0.10em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: var(--sp-4);
+}
+.chat-header h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem) !important;
+    font-weight: 800 !important; letter-spacing: -0.025em !important;
+    background: var(--title-grad) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin: 0 0 var(--sp-3) !important; line-height: 1.1 !important;
+}
+.chat-header p {
+    color: var(--txt-muted); font-size: 0.94rem; font-weight: 400;
+    max-width: 46ch; margin: 0 auto; line-height: 1.6;
+}
+
+/* ── 6. Chat messages ──────────────────────────────────────────────────── */
+[data-testid="stChatMessage"] {
+    background: transparent !important; border: none !important;
+    padding: var(--sp-2) 0 !important;
+    animation: riseIn 0.34s var(--ease) both;
+}
+/* The user's own turn: quieter than the answer, but clearly a distinct block. */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+    background: var(--bg-user) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--r-md) !important;
+    padding: var(--sp-3) var(--sp-4) !important;
+}
+[data-testid="stChatMessageContent"] { color: var(--txt-primary) !important; }
+
+/* ── 7. Answer card ────────────────────────────────────────────────────── */
+.answer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--r-lg);
+    padding: var(--sp-5) var(--sp-5);
+    margin-bottom: var(--sp-3);
+    backdrop-filter: blur(14px);
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-card);
+    animation: riseIn 0.38s var(--ease) both;
+    color: var(--txt-primary) !important;
+    /* Body copy, not display type. The previous 1.25rem/2.0 was oversized and
+       set the answer at nearly the same weight as the page title. */
+    font-size: 1.005rem;
+    line-height: 1.75;
+    letter-spacing: 0.002em;
+}
+.answer-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--top-shimmer);
+}
+.answer-card p { margin: 0 0 var(--sp-3); color: var(--txt-primary) !important; }
+.answer-card p:last-child { margin-bottom: 0; }
+.answer-card strong, .answer-card b { color: var(--accent-soft) !important; font-weight: 650; }
+.answer-card em { color: var(--txt-secondary) !important; }
+
+/* Answers are almost always bullet or numbered lists, and had no rules at all. */
+.answer-card ul, .answer-card ol { margin: 0 0 var(--sp-3); padding-left: 1.35rem; }
+.answer-card li { margin: 0 0 var(--sp-2); padding-left: var(--sp-1); }
+.answer-card li:last-child { margin-bottom: 0; }
+.answer-card ul li::marker { color: var(--accent); }
+.answer-card ol li::marker { color: var(--accent); font-weight: 600; }
+
+.answer-card h1, .answer-card h2, .answer-card h3, .answer-card h4 {
+    color: var(--txt-primary) !important;
+    font-weight: 700; letter-spacing: -0.01em;
+    margin: var(--sp-4) 0 var(--sp-2); line-height: 1.3;
+}
+.answer-card h1 { font-size: 1.25rem; }
+.answer-card h2 { font-size: 1.12rem; }
+.answer-card h3, .answer-card h4 { font-size: 1.02rem; }
+
+.answer-card code {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.85em; background: var(--code-bg); color: var(--code-txt);
+    padding: 0.12em 0.42em; border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+}
+.answer-card pre {
+    background: var(--code-bg); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-sm); padding: var(--sp-3) var(--sp-4);
+    overflow-x: auto; margin: 0 0 var(--sp-3);
+}
+.answer-card pre code { background: none; border: none; padding: 0; }
+.answer-card blockquote {
+    margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-4);
+    border-left: 3px solid var(--border-accent-h);
+    background: var(--tint-weak);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    color: var(--txt-secondary) !important;
+}
+.answer-card table {
+    width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3); font-size: 0.92em;
+}
+.answer-card th, .answer-card td {
+    border: 1px solid var(--border-subtle); padding: var(--sp-2) var(--sp-3); text-align: left;
+}
+.answer-card th { background: rgba(255,255,255,0.03); font-weight: 600; color: var(--accent-soft) !important; }
+.answer-card a { color: var(--accent); text-decoration-color: var(--border-accent-h); text-underline-offset: 2px; }
+.answer-card a:hover { color: var(--accent-soft); }
+
+/* ── 8. Citations ──────────────────────────────────────────────────────── */
+.citations-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0; }
+.citation-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg-chip); border: 1px solid var(--border-accent);
+    border-radius: var(--r-pill); padding: 3px 11px;
+    font-size: 0.70rem; color: var(--accent); font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.citation-chip:hover { background: var(--tint-mid); border-color: var(--border-accent-h); }
+
+/* ── 9. Sources ────────────────────────────────────────────────────────── */
+.sources-section {
+    margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-4);
+    background: var(--bg-source); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md); animation: riseIn 0.42s var(--ease) both;
+}
+.sources-title {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--txt-muted); margin-bottom: var(--sp-2);
+}
+.source-item {
+    display: flex; align-items: baseline; gap: var(--sp-2);
+    font-size: 0.78rem; color: var(--txt-secondary); padding: 2px 0;
+    line-height: 1.5;
+}
+.source-item::before { content: '›'; color: var(--accent); font-weight: 700; }
+
+/* ── 10. Expander ──────────────────────────────────────────────────────── */
+.streamlit-expanderHeader, [data-testid="stExpander"] summary {
+    background: var(--expander-bg) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--r-sm) !important;
+    color: var(--txt-muted) !important; font-size: 0.79rem !important;
+    transition: color 0.18s var(--ease), border-color 0.18s var(--ease) !important;
+}
+[data-testid="stExpander"] summary:hover {
+    color: var(--accent) !important; border-color: var(--border-accent) !important;
+}
+.streamlit-expanderContent, [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background: var(--expander-cnt) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-top: none !important;
+    border-radius: 0 0 var(--r-sm) var(--r-sm) !important;
+}
+
+/* ── 11. Buttons ───────────────────────────────────────────────────────── */
+.stButton > button {
+    background: var(--bg-chip) !important;
+    border: 1px solid var(--border-accent) !important;
+    border-radius: var(--r-pill) !important;
+    color: var(--accent) !important;
+    font-size: 0.74rem !important; font-weight: 600 !important;
+    padding: 4px 14px !important; letter-spacing: 0.04em !important;
+    transition: background 0.18s var(--ease), border-color 0.18s var(--ease),
+                transform 0.18s var(--ease), box-shadow 0.18s var(--ease) !important;
+    min-height: unset !important; height: auto !important; line-height: 1.6 !important;
+}
+.stButton > button:hover {
+    background: var(--tint-mid) !important;
+    border-color: var(--border-accent-h) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px -8px var(--tint-glow) !important;
+}
+.stButton > button:active { transform: translateY(0) !important; }
+
+/* Keyboard users need to see focus; the previous sheet suppressed it entirely. */
+:focus-visible,
+.stButton > button:focus-visible,
+[data-testid="stChatInput"] textarea:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+    border-radius: var(--r-sm);
+}
+
+/* ── 12. Chat input ────────────────────────────────────────────── */
+/* Streamlit builds this control out of BaseWeb components, so styling only the
+   outer [data-testid="stChatInput"] is not enough: the inner BaseWeb wrapper
+   paints its own opaque background on top of ours. That produced white text on
+   a white surface -- our foreground token over BaseWeb's default background.
+   Every layer from the bottom bar inward is therefore made transparent, and the
+   colour is set once on the outermost container.
+
+   The selectors are deliberately redundant. Streamlit has renamed these test
+   ids more than once between versions, and an unmatched selector here fails
+   silently and invisibly rather than loudly. */
+[data-testid="stBottom"],
+[data-testid="stBottomBlockContainer"],
+[data-testid="stChatInputContainer"] {
+    background: transparent !important;
+}
+[data-testid="stChatInput"],
+[data-testid="stChatInputContainer"],
+.stChatInput {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--r-md) !important;
+    box-shadow: var(--shadow-input) !important;
+    transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease) !important;
+}
+/* Every BaseWeb layer between the container and the caret. */
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] [data-baseweb="base-input"],
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="input"],
+.stChatInput [data-baseweb="base-input"],
+.stChatInput [data-baseweb="textarea"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInputTextArea"],
+.stChatInput textarea {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--txt-primary) !important;
+    -webkit-text-fill-color: var(--txt-primary) !important;   /* Safari/Chrome autofill */
+    caret-color: var(--accent) !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 0.94rem !important;
+    line-height: 1.6 !important;
+}
+[data-testid="stChatInput"] textarea::placeholder,
+.stChatInput textarea::placeholder {
+    color: var(--txt-placeholder) !important;
+    -webkit-text-fill-color: var(--txt-placeholder) !important;
+    opacity: 1 !important;                    /* Firefox dims placeholders by default */
+}
+[data-testid="stChatInput"]:focus-within,
+.stChatInput:focus-within {
+    border-color: var(--border-accent-h) !important;
+    box-shadow: 0 0 0 3px var(--tint-weak), var(--shadow-input) !important;
+}
+[data-testid="stChatInput"] button,
+.stChatInput button {
+    background: transparent !important;
+    color: var(--accent) !important;
+}
+[data-testid="stChatInput"] button:hover,
+.stChatInput button:hover { color: var(--accent-soft) !important; }
+[data-testid="stChatInput"] svg, .stChatInput svg { fill: currentColor !important; }
+
+/* Sidebar and any other text input, for the same reason. */
+[data-testid="stTextInput"] input,
+[data-testid="stSidebar"] input,
+[data-baseweb="input"] input {
+    color: var(--txt-primary) !important;
+    -webkit-text-fill-color: var(--txt-primary) !important;
+    caret-color: var(--accent) !important;
+}
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stSidebar"] input::placeholder {
+    color: var(--txt-placeholder) !important;
+    -webkit-text-fill-color: var(--txt-placeholder) !important;
+    opacity: 1 !important;
+}
+
+/* ── 13. Avatars ───────────────────────────────────────────────────────── */
+[data-testid="stChatMessageAvatarUser"], .stChatMessageAvatarUser {
+    background: var(--avatar-user) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 10px -3px rgba(242,166,90,0.5) !important;
+}
+[data-testid="stChatMessageAvatarAssistant"], .stChatMessageAvatarAssistant {
+    background: var(--avatar-bot) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 10px -3px rgba(78,205,196,0.5) !important;
+}
+
+/* ── 14. Alerts & spinner ──────────────────────────────────────────────── */
+.stAlert {
+    background: var(--alert-bg) !important;
+    border: 1px solid var(--alert-border) !important;
+    border-radius: var(--r-md) !important;
+    color: var(--alert-txt) !important;
+}
+.stSpinner > div { border-top-color: var(--accent) !important; }
+
+/* ── 15. Animation ─────────────────────────────────────────────────────── */
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+/* Respect the OS setting: the entrance animations are decoration, and for
+   readers who ask for less motion they are actively unhelpful. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ── 16. Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar); border-radius: var(--r-pill);
+    border: 2px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-h); background-clip: content-box; }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+
+/* ── 17. Code blocks outside answers ───────────────────────────────────── */
+.stCode { background: var(--code-bg) !important; border-radius: var(--r-sm) !important; }
+
+/* ── 18. Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .chat-header { padding: var(--sp-5) var(--sp-3) var(--sp-4); }
+    .block-container { padding: var(--sp-4) var(--sp-3) 7rem !important; }
+    .answer-card { padding: var(--sp-4); font-size: 0.96rem; border-radius: var(--r-md); }
+    .citation-chip { font-size: 0.66rem; }
+}
+</style>

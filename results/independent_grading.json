@@ -1,0 +1,144 @@
+{
+  "_note": "Context Relevance and Alignment recomputed over the SAME saved contexts with encoders that took no part in retrieval. Only the ruler changes; the retrieved evidence is held fixed.",
+  "retrieval_encoder": "all-mpnet-base-v2",
+  "graders": {
+    "LaBSE": {
+      "model_id": "sentence-transformers/LaBSE",
+      "contrasts": {
+        "Upgraded (tau=0.30) vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.3203,
+            "treat_mean": 0.3621,
+            "delta_pct": 13.07,
+            "t": 3.5014,
+            "p": 0.0009970752648469595
+          },
+          "Alignment": {
+            "ref_mean": 0.3456,
+            "treat_mean": 0.3663,
+            "delta_pct": 6.0,
+            "t": 1.5036,
+            "p": 0.13910821583267113
+          }
+        },
+        "Upgraded +exp (tau=0.30) vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.3203,
+            "treat_mean": 0.3639,
+            "delta_pct": 13.62,
+            "t": 3.8208,
+            "p": 0.0003754361087590992
+          },
+          "Alignment": {
+            "ref_mean": 0.3456,
+            "treat_mean": 0.3726,
+            "delta_pct": 7.81,
+            "t": 2.0934,
+            "p": 0.04150751608936741
+          }
+        },
+        "Upgraded (tau=0.30) vs Baseline": {
+          "Context Relevance": {
+            "ref_mean": 0.3046,
+            "treat_mean": 0.3621,
+            "delta_pct": 18.89,
+            "t": 4.8511,
+            "p": 1.2867692714080779e-05
+          },
+          "Alignment": {
+            "ref_mean": 0.3175,
+            "treat_mean": 0.3663,
+            "delta_pct": 15.37,
+            "t": 3.0747,
+            "p": 0.003440433930094116
+          }
+        },
+        "w/o Reranking vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.3203,
+            "treat_mean": 0.2864,
+            "delta_pct": -10.57,
+            "t": -3.5465,
+            "p": 0.000870672277049689
+          },
+          "Alignment": {
+            "ref_mean": 0.3456,
+            "treat_mean": 0.3232,
+            "delta_pct": -6.47,
+            "t": -2.5261,
+            "p": 0.01481654845251374
+          }
+        }
+      }
+    },
+    "MiniLM-L6": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "contrasts": {
+        "Upgraded (tau=0.30) vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.5115,
+            "treat_mean": 0.5629,
+            "delta_pct": 10.04,
+            "t": 3.2389,
+            "p": 0.0021568157589689774
+          },
+          "Alignment": {
+            "ref_mean": 0.5057,
+            "treat_mean": 0.5224,
+            "delta_pct": 3.32,
+            "t": 1.0009,
+            "p": 0.3217916312990068
+          }
+        },
+        "Upgraded +exp (tau=0.30) vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.5115,
+            "treat_mean": 0.5394,
+            "delta_pct": 5.46,
+            "t": 1.6103,
+            "p": 0.1137617485723938
+          },
+          "Alignment": {
+            "ref_mean": 0.5057,
+            "treat_mean": 0.5152,
+            "delta_pct": 1.89,
+            "t": 0.567,
+            "p": 0.5732887470699511
+          }
+        },
+        "Upgraded (tau=0.30) vs Baseline": {
+          "Context Relevance": {
+            "ref_mean": 0.5051,
+            "treat_mean": 0.5629,
+            "delta_pct": 11.43,
+            "t": 3.522,
+            "p": 0.0009375004247235802
+          },
+          "Alignment": {
+            "ref_mean": 0.4804,
+            "treat_mean": 0.5224,
+            "delta_pct": 8.76,
+            "t": 2.2096,
+            "p": 0.03183931897167887
+          }
+        },
+        "w/o Reranking vs Full System": {
+          "Context Relevance": {
+            "ref_mean": 0.5115,
+            "treat_mean": 0.4504,
+            "delta_pct": -11.95,
+            "t": -4.4534,
+            "p": 4.893053834988289e-05
+          },
+          "Alignment": {
+            "ref_mean": 0.5057,
+            "treat_mean": 0.4789,
+            "delta_pct": -5.29,
+            "t": -1.7791,
+            "p": 0.081422088094649
+          }
+        }
+      }
+    }
+  }
+}

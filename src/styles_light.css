@@ -1,0 +1,81 @@
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   Light theme — token overrides only.
+
+   Every rule lives in styles_base.css; this file redefines values. That is
+   why the two themes cannot drift apart: a new component styled in the base
+   sheet is themed here automatically, with no second rule to remember.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+    /* Warm off-white rather than pure white: less glare over long reading,
+       and it lets the cards sit above the page as genuine white. */
+    --bg-base:         #faf7f2;
+    --bg-raised:       #ffffff;
+    --bg-card:         linear-gradient(160deg, #ffffff 0%, #fdfaf6 100%);
+    --bg-input:        #ffffff;
+    --bg-sidebar:      linear-gradient(180deg, #f3ede4 0%, #ece4d8 100%);
+    --bg-chip:         rgba(181,101,29,0.09);
+    --bg-source:       rgba(181,101,29,0.045);
+    --bg-user:         rgba(15,118,110,0.06);
+
+    --txt-primary:     #1b232b;
+    --txt-secondary:   #4a5a6a;
+    --txt-muted:       #5a6b7c;
+    --txt-placeholder: #64748b;
+
+    --accent:          #b5651d;
+    --accent-soft:     #8f4e14;
+    --purple:          #0f766e;
+    --teal:            #15803d;
+
+    --border-accent:   rgba(181,101,29,0.24);
+    --border-accent-h: rgba(181,101,29,0.55);
+    --border-card:     rgba(27,35,43,0.10);
+    --border-subtle:   rgba(27,35,43,0.10);
+
+    --shadow-card:     0 1px 2px rgba(27,35,43,0.05), 0 10px 26px -16px rgba(27,35,43,0.22);
+    --shadow-lift:     0 2px 4px rgba(27,35,43,0.07), 0 20px 44px -20px rgba(27,35,43,0.3);
+    --shadow-input:    0 -1px 0 var(--border-subtle), 0 14px 34px -20px rgba(27,35,43,0.32);
+
+    --alert-bg:        rgba(181,101,29,0.10);
+    --alert-border:    rgba(181,101,29,0.32);
+    --alert-txt:       #8f4e14;
+
+    --scrollbar:       rgba(27,35,43,0.22);
+    --scrollbar-h:     rgba(181,101,29,0.5);
+    --code-bg:         rgba(27,35,43,0.055);
+    --code-txt:        #0f766e;
+
+    --top-shimmer:     linear-gradient(90deg, transparent, rgba(181,101,29,0.5), rgba(15,118,110,0.35), transparent);
+    --title-grad:      linear-gradient(135deg, #1b232b 0%, #b5651d 52%, #0f766e 100%);
+    --expander-bg:     rgba(181,101,29,0.04);
+    --expander-cnt:    rgba(255,255,255,0.88);
+
+    --tint-weak:    rgba(181,101,29,0.09);
+    --tint-mid:     rgba(181,101,29,0.16);
+    --tint-glow:    rgba(181,101,29,0.40);
+    --wash-a:       rgba(181,101,29,0.06);
+    --wash-b:       rgba(15,118,110,0.05);
+    --avatar-user:  linear-gradient(135deg, #b5651d, #a04f2e);
+    --avatar-bot:   linear-gradient(135deg, #0f766e, #14867c);
+}
+
+/* Streamlit paints its own background before our tokens apply, so the root
+   surfaces are restated once here. */
+html, body, .stApp { background: var(--bg-base) !important; color: var(--txt-primary) !important; }
+
+/* The ambient wash is tuned for a dark ground; at light values it reads as a
+   smudge, so it is dialled back rather than removed. */
+.stApp::before {
+    background:
+        radial-gradient(900px 460px at 50% -14%, var(--wash-a), transparent 70%),
+        radial-gradient(700px 400px at 88% 6%, var(--wash-b), transparent 68%) !important;
+}
+
+[data-testid="stSidebar"] .stSelectbox > div > div,
+[data-testid="stSidebar"] .stTextInput > div > div > input {
+    background: #ffffff !important;
+}
+.answer-card th { background: var(--tint-weak) !important; }
+.answer-card blockquote { background: var(--tint-weak); }
+</style>

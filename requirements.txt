@@ -1,0 +1,43 @@
+# Versions are pinned to what the reported results were produced with.
+# The report's Reproducibility section claims the benchmark is re-runnable by a
+# reader; unpinned dependencies would make that claim false the first time an
+# upstream release changed a default. Regenerate with `pip freeze` after any
+# deliberate upgrade, and re-run eval_metrics.py before quoting new numbers.
+#
+# Python 3.12, CPU only. Torch is pulled in by sentence-transformers; the CPU
+# wheel is sufficient and is what every reported number was measured on.
+
+# -- Frontend --------------------------------------------------------
+streamlit==1.57.0
+
+# -- LangChain -------------------------------------------------------
+langchain==1.2.17
+langchain-community==0.4.1
+langchain-huggingface==1.2.2
+langchain-chroma==1.1.0
+langchain-text-splitters==1.1.2
+langchain-groq==1.1.2
+langchain-google-genai==4.2.2
+
+# -- Retrieval -------------------------------------------------------
+chromadb==1.5.9
+sentence-transformers==5.4.1
+rank-bm25==0.2.2
+torch==2.11.0
+torchvision==0.26.0
+
+# -- Document ingestion ----------------------------------------------
+PyMuPDF==1.27.2.3
+
+# -- Evaluation (numpy for metrics, scipy for paired t-tests) --------
+numpy==2.4.4
+scipy==1.17.1
+
+# -- Configuration ---------------------------------------------------
+# Reads .env so keys need not be pasted into the UI on every run. Already
+# present transitively via pydantic-settings, but declared here because
+# src/rag_pipeline.py imports it directly.
+python-dotenv==1.2.2
+
+# -- Translation -----------------------------------------------------
+deep-translator==1.11.4

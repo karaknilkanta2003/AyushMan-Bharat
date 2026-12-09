@@ -1,0 +1,49 @@
+# Runs the regression suite on every push and pull request.
+#
+# The suite needs no API key and no model downloads: every test either uses a
+# stub embedder or asserts against saved arrays, so CI exercises the same code
+# paths a contributor runs locally. The retrieval benchmark itself is NOT run
+# here -- it takes ~15 minutes and needs the Chroma index built from PDFs that
+# are distributed separately.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install CPU-only torch first
+        # The default wheel pulls CUDA libraries that this project never uses
+        # and that push the install past the runner's disk budget.
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.11.0 torchvision==0.26.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Regression tests
+        run: python tests/test_pipeline.py
+
+      - name: Significance tests reproduce from saved arrays
+        run: python evaluation/significance_tests.py
+
+      - name: Held-out validation reproduces from saved arrays
+        run: python evaluation/heldout_validation.py
+
+      - name: Write-ups agree with results/*.json
+        run: python evaluation/check_consistency.py

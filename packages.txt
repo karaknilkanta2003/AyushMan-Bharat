@@ -1,0 +1,6 @@
+# apt packages installed by Streamlit Community Cloud before pip runs.
+# libffi is required by a transitive dependency of chromadb. Without it the
+# build fails at import time with a missing-symbol error rather than a pip
+# error, which is slow to diagnose -- hence pinning it here explicitly rather
+# than relying on whatever the base image happens to ship.
+libffi-dev

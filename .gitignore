@@ -1,0 +1,82 @@
+# ── Virtual environments ──────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Source PDFs ───────────────────────────────────────────────
+# Large, and distributed separately via the Drive link in README.md
+data/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ── Environment / secrets ─────────────────────────────────────
+.env
+.env.local
+*.env
+secrets.txt
+api_keys.txt
+
+# ── Streamlit / Jupyter / IDE ─────────────────────────────────
+# .streamlit/ is TRACKED: config.toml declares the dark theme so that
+# Streamlit's own widget colours agree with src/styles_base.css instead of
+# rendering near-black text on a near-black background.
+# .streamlit/
+.ipynb_checkpoints/
+*.ipynb
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.claude/
+
+# ── LaTeX (report.pdf is tracked; the .tex source is not) ──────────
+report.tex
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Zip / archives ────────────────────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+
+# ── Vector index: TRACKED, deliberately ────────────────────────
+# The built index is 14 MB. Tracking it is what makes `git clone && streamlit
+# run src/app.py` work without the 186 MB of source PDFs, which are too large
+# for the repository and are distributed via the Drive link in README.md. It is
+# also the only reason Streamlit Community Cloud can deploy this at all, since
+# that platform builds from the repository alone.
+#
+# The cost: it is a binary blob, so each rebuild committed adds another copy to
+# history. Rebuild it deliberately (delete the directory, repopulate data/, run
+# the app) rather than incidentally.
+# chroma_db/
+
+# ── NOT ignored, and deliberately so ──────────────────────────
+# report.pdf                   the write-up is the main artefact
+# chroma_db/                   14 MB; makes clone-and-run and cloud deploy work
+# results/*.json               benchmark outputs and the labels the analyses read
+# .github/workflows/           CI runs the regression suite on every push
+# results/eval_results.json    benchmark output; the analyses read it
+# results/*_labels.json        annotation labels -- DATA, not derived output

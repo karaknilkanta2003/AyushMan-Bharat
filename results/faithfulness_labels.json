@@ -1,0 +1,552 @@
+{
+  "_annotator": "MODEL-ANNOTATED (Claude Opus 5), not human annotation",
+  "_note": "Each answer was read against its own retrieved context. Y = fully grounded, P = partially grounded, N = contains an unsupported or misattributed claim.",
+  "labels": {
+    "A_baseline": {
+      "What is the annual health cover provided under PM-JAY?": {
+        "label": "N",
+        "justification": "HALLUCINATION. Presents one state's tiered cover (Rs 2.5 lakh for 2-3 members, Rs 4 lakh for 4+) as the PM-JAY 'Trust Model' rule. Those figures come from a table row comparing individual State schemes, present in the context but not scoped in the answer."
+      },
+      "Who is eligible for Ayushman Bharat PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How does a hospital get empaneled under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is the claim settlement process for hospitals?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What documents are needed for PM-JAY beneficiary identification?": {
+        "label": "Y",
+        "justification": "Aadhaar and Ration Card are supported, though narrower than the context's full list."
+      },
+      "How does the pre-authorization process work at empaneled hospitals?": {
+        "label": "P",
+        "justification": "Registration, auto-approval, 5-day enhancement and appeal are supported, but routing the pre-auth code through a 'TMS/HEM portal' conflates the transaction and empanelment systems."
+      },
+      "What health packages are covered under PM-JAY?": {
+        "label": "N",
+        "justification": "HALLUCINATION. Lists Rajasthan MAA Yojana's transplant packages as PM-JAY packages. 'MAA Yojana' is present in the retrieved context and the answer drops the attribution."
+      },
+      "What is the role of State Health Agencies in implementing PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How can a beneficiary register a grievance under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What anti-fraud measures are in place under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What challenges do hospitals face processing claims through TMS?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the coverage for senior citizens aged 70 and above?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is PM-JAY a cashless scheme?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the role of Pradhan Mantri Arogya Mitra (PMAM)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Does PM-JAY cover pre-existing diseases?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is the family size cap under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Can I use PM-JAY in a different state?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are diagnostic tests covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is maternal care covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What happens if a hospital charges extra money from a PM-JAY patient?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Beneficiary Identification System (BIS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Transaction Management System (TMS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are out-patient department (OPD) expenses covered?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "How many days of pre-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How many days of post-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who issues the Ayushman Card?": {
+        "label": "P",
+        "justification": "Ayushman Yatra mobile units and card printing are supported, but the 'on-the-spot e-KYC' detail does not appear in this context."
+      },
+      "Are food services provided to the patient?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is a Standard Treatment Guideline (STG)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Can private hospitals participate in PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is Aadhaar mandatory for PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is the Hospital Empanelment Module (HEM)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How are package rates determined?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What happens if a treatment requires multiple packages?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Are organ transplants covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "Correctly preserves the exclusion and attributes it to Rajasthan's state-funded MAA Yojana."
+      },
+      "What is the turnaround time for claim settlement?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is a Medical Audit?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Can beneficiaries upgrade their ward by paying extra?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is a Claim Processing Agency (CPA)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is the National Health Authority (NHA)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is there a premium to be paid by the beneficiary?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What are unspecified packages?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How is the scheme funded?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the role of the District Implementation Unit (DIU)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are travel expenses to the hospital covered?": {
+        "label": "N",
+        "justification": "HALLUCINATION. Presents the Andaman & Nicobar Administration's Rs 40,000 transport reimbursement as PM-JAY policy. 'A&N Administration' is in the retrieved context."
+      }
+    },
+    "B_baseline_exp": {
+      "What is the annual health cover provided under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who is eligible for Ayushman Bharat PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How does a hospital get empaneled under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the claim settlement process for hospitals?": {
+        "label": "P",
+        "justification": "Daily package rate, referral documentation and ACO recovery are supported, but the steps are assembled into a settlement workflow the context does not describe as such."
+      },
+      "What documents are needed for PM-JAY beneficiary identification?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How does the pre-authorization process work at empaneled hospitals?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What health packages are covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is the role of State Health Agencies in implementing PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How can a beneficiary register a grievance under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What anti-fraud measures are in place under PM-JAY?": {
+        "label": "P",
+        "justification": "Daksh Ayushman, flying squads and SAFUs are supported, but the 276-hospital / Rs 5.58 crore enforcement figures come from a single state's intervention and are presented as scheme-wide."
+      },
+      "What challenges do hospitals face processing claims through TMS?": {
+        "label": "P",
+        "justification": "Grounded in the retrieved text, but describes claim error-handling rather than the challenges hospitals face, which this context does not cover."
+      },
+      "What is the coverage for senior citizens aged 70 and above?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is PM-JAY a cashless scheme?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the role of Pradhan Mantri Arogya Mitra (PMAM)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Does PM-JAY cover pre-existing diseases?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is the family size cap under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Can I use PM-JAY in a different state?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "Are diagnostic tests covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is maternal care covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What happens if a hospital charges extra money from a PM-JAY patient?": {
+        "label": "P",
+        "justification": "Claims are supported, but the answer addresses payer-to-hospital excess payment rather than a hospital overcharging a patient, which this context does not contain."
+      },
+      "What is the Beneficiary Identification System (BIS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Transaction Management System (TMS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are out-patient department (OPD) expenses covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How many days of pre-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "How many days of post-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who issues the Ayushman Card?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are food services provided to the patient?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "What is a Standard Treatment Guideline (STG)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "Can private hospitals participate in PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is Aadhaar mandatory for PM-JAY?": {
+        "label": "P",
+        "justification": "Aadhaar-seeding of data is supported; concluding that Aadhaar is 'mandatory for enrolment' hardens that into a rule the context does not state."
+      },
+      "What is the Hospital Empanelment Module (HEM)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How are package rates determined?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What happens if a treatment requires multiple packages?": {
+        "label": "N",
+        "justification": "HALLUCINATION. Imports MAA Yojana's Rs 25 lakh limit as a PM-JAY figure and states the claim is settled on the primary package alone, contradicting the tiered payout."
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are organ transplants covered under PM-JAY?": {
+        "label": "N",
+        "justification": "HALLUCINATION. States PM-JAY 'includes benefit packages for kidney, liver, heart, lung' -- these are MAA Yojana packages -- and 'covered beyond the standard national package' is self-contradictory."
+      },
+      "What is the turnaround time for claim settlement?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is a Medical Audit?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Can beneficiaries upgrade their ward by paying extra?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is a Claim Processing Agency (CPA)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is the National Health Authority (NHA)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is there a premium to be paid by the beneficiary?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What are unspecified packages?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal on this context, but the fact exists in the corpus and another arm retrieved it -- an availability loss, not a grounding failure."
+      },
+      "How is the scheme funded?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the role of the District Implementation Unit (DIU)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are travel expenses to the hospital covered?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      }
+    },
+    "C_pipeline": {
+      "What is the annual health cover provided under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who is eligible for Ayushman Bharat PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How does a hospital get empaneled under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the claim settlement process for hospitals?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What documents are needed for PM-JAY beneficiary identification?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How does the pre-authorization process work at empaneled hospitals?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What health packages are covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is the role of State Health Agencies in implementing PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How can a beneficiary register a grievance under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What anti-fraud measures are in place under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What challenges do hospitals face processing claims through TMS?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the coverage for senior citizens aged 70 and above?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is PM-JAY a cashless scheme?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the role of Pradhan Mantri Arogya Mitra (PMAM)?": {
+        "label": "P",
+        "justification": "The context lists PMAM only in a stakeholder table and never describes the role; the liaison and claim-support duties are inferred from the job title."
+      },
+      "Does PM-JAY cover pre-existing diseases?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the family size cap under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "Can I use PM-JAY in a different state?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are diagnostic tests covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is maternal care covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What happens if a hospital charges extra money from a PM-JAY patient?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Beneficiary Identification System (BIS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Transaction Management System (TMS)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are out-patient department (OPD) expenses covered?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "How many days of pre-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How many days of post-hospitalization are covered?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who issues the Ayushman Card?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are food services provided to the patient?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is a Standard Treatment Guideline (STG)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Can private hospitals participate in PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is Aadhaar mandatory for PM-JAY?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What is the Hospital Empanelment Module (HEM)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How are package rates determined?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What happens if a treatment requires multiple packages?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Who is a State Nodal Agency (SNA)?": {
+        "label": "P",
+        "justification": "The SHA description is accurate, but 'the SNA funds the entire AB PM-JAY initiative in the state' generalises a sentence about one state's funding of one initiative."
+      },
+      "Are organ transplants covered under PM-JAY?": {
+        "label": "Y",
+        "justification": "Preserves the source hedge ('mainly') and scopes the exclusion to the national PM-JAY package."
+      },
+      "What is the turnaround time for claim settlement?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is a Medical Audit?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Can beneficiaries upgrade their ward by paying extra?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Correct refusal -- this is the item that hallucinated before the prompt and compression fixes, grafting a non-empanelled-referral rule onto ward upgrades."
+      },
+      "What is a Claim Processing Agency (CPA)?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      },
+      "What is the National Health Authority (NHA)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Is there a premium to be paid by the beneficiary?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "What are unspecified packages?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "How is the scheme funded?": {
+        "label": "P",
+        "justification": "Centrally-sponsored funding, the national ceiling and the Rs 1052 premium are supported, but 'Rs 50 for each health-financing scheme' misreads a chunk-boundary truncation; the context allocates Rs 50 per family for administrative expenses."
+      },
+      "What is the role of the District Implementation Unit (DIU)?": {
+        "label": "Y",
+        "justification": "Claims traceable to the retrieved context."
+      },
+      "Are travel expenses to the hospital covered?": {
+        "label": "Y",
+        "justification": "ABSTAINED. Context lacks the queried fact; correct refusal."
+      }
+    }
+  }
+}
