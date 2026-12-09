@@ -1,6 +1,6 @@
 # Ayushman Bharat AI — PM-JAY RAG System
 
-> **Author:** Diganta Sen &nbsp;|&nbsp; **GitHub:** https://github.com/DigantaSen/Ayushman-Bharat-AI
+> **Maintainer:** Nilkanta Karak &nbsp;|&nbsp; **GitHub:** https://github.com/karaknilkanta2003
 >
 > **Dataset:** [Google Drive Link](https://drive.google.com/drive/folders/142-w3AWPS5FhVqoC5l_BoH6uSpl9KSnu)
 > **Demo Video:** [Google Drive Link](https://drive.google.com/file/d/1CuQl6hAgYufhl-tfxXz2A5KMpbVStwHt)
@@ -110,7 +110,7 @@ Ayushman-Bharat-AI/
 ## Setup
 
 ```bash
-git clone https://github.com/DigantaSen/Ayushman-Bharat-AI
+git clone https://github.com/karaknilkanta2003/AyushMan-Bharat
 cd Ayushman-Bharat-AI
 
 python -m venv .venv
